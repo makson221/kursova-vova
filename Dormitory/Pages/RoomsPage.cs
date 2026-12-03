@@ -44,14 +44,14 @@ public class RoomsPage : PageBase
         _state.SelectedIndexChanged += (_, _) => RefreshData();
 
         _grid = GridHelper.Create();
-        _grid.Col("number", "Кімната", 10);
-        _grid.Col("floor", "Поверх", 8);
-        _grid.Col("gender", "Тип", 11);
+        _grid.Col("number", "№", 7);
+        _grid.Col("floor", "Пов.", 6);
+        _grid.Col("gender", "Тип", 7);
         _grid.Col("category", "Категорія", 12);
-        _grid.Col("occupancy", "Заселеність", 20);
-        _grid.Col("area", "Площа, м²", 10, "0.#", true);
-        _grid.Col("price", "Ціна/міс, ₴", 12, "#,0", true);
-        _grid.Col("state", "Стан", 13);
+        _grid.Col("occupancy", "Заселеність", 19);
+        _grid.Col("area", "м²", 6, "0.#", true);
+        _grid.Col("price", "Ціна, ₴", 9, "#,0", true);
+        _grid.Col("state", "Стан", 15);
         _grid.Progress("occupancy");
         _grid.Badge("state", s => s switch { "Вільна" => Theme.Success, "Частково" => Theme.Warning, _ => Theme.Danger });
         _grid.SelectionChanged += (_, _) => ShowDetails();
@@ -60,7 +60,7 @@ public class RoomsPage : PageBase
         var gridCard = new CardPanel { Dock = DockStyle.Fill, Padding = new Padding(10, 6, 10, 10) };
         gridCard.Controls.Add(_grid);
 
-        _details = new CardPanel("Мешканці") { Dock = DockStyle.Right, Width = 330, Glyph = Icons.People };
+        _details = new CardPanel("Мешканці") { Dock = DockStyle.Right, Width = 300, Glyph = Icons.People };
         _residents = new FancyList { Dock = DockStyle.Fill };
         _summary = new Label { Dock = DockStyle.Top, Height = 64, ForeColor = Theme.TextMuted, Font = Theme.Font(9.5f), BackColor = Theme.Surface };
         _details.Controls.Add(_residents);
@@ -97,7 +97,7 @@ public class RoomsPage : PageBase
         _grid.Rows.Clear();
         foreach (var r in list)
         {
-            int i = _grid.Rows.Add(r.Number, r.Floor, r.Gender.Text(), r.Category.Text(),
+            int i = _grid.Rows.Add(r.Number, r.Floor, r.Gender == Gender.Male ? "Чол." : "Жін.", r.Category.Text(),
                 $"{DormService.Occupied(r)}/{r.Capacity}", r.Area, r.Price, DormService.RoomStatus(r));
             _grid.Rows[i].Tag = r;
         }

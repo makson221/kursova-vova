@@ -29,7 +29,7 @@ public abstract class PageBase : UserControl
         {
             FlowDirection = FlowDirection.RightToLeft,
             Dock = DockStyle.Right,
-            Width = 760,
+            Width = 0,
             BackColor = Theme.Background,
             Padding = new Padding(0, 14, 0, 0),
             WrapContents = false
@@ -60,6 +60,7 @@ public abstract class PageBase : UserControl
         var b = new RoundedButton(text, glyph, kind) { Height = 42, Margin = new Padding(10, 0, 0, 0) }.AutoWidth();
         b.Click += (_, _) => onClick();
         Actions.Controls.Add(b);
+        Actions.Width += b.Width + b.Margin.Left;
         return b;
     }
 

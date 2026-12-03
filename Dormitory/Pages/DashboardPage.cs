@@ -30,7 +30,7 @@ public class DashboardPage : PageBase
 
         _living = new StatCard("Проживає студентів", Icons.People, Theme.Accent) { Dock = DockStyle.Fill };
         _free = new StatCard("Вільних місць", Icons.Rooms, Theme.Success) { Dock = DockStyle.Fill };
-        _debt = new StatCard("Загальна заборгованість", Icons.Money, Theme.Danger) { Dock = DockStyle.Fill };
+        _debt = new StatCard("Заборгованість", Icons.Money, Theme.Danger) { Dock = DockStyle.Fill };
         _requests = new StatCard("Відкриті заявки", Icons.Repair, Theme.Warning) { Dock = DockStyle.Fill };
         var cards = new[] { _living, _free, _debt, _requests };
         for (int i = 0; i < 4; i++)

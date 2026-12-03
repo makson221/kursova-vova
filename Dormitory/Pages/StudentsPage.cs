@@ -42,14 +42,14 @@ public class StudentsPage : PageBase
         _status.SelectedIndexChanged += (_, _) => RefreshData();
 
         _grid = GridHelper.Create();
-        _grid.Col("id", "№", 6);
-        _grid.Col("name", "ПІБ", 30);
+        _grid.Col("id", "№", 5);
+        _grid.Col("name", "ПІБ", 28);
         _grid.Col("gender", "Стать", 7);
         _grid.Col("faculty", "Факультет", 14);
         _grid.Col("group", "Група", 9);
         _grid.Col("course", "Курс", 7);
         _grid.Col("room", "Кімната", 9);
-        _grid.Col("checkin", "Заселено", 11, "dd.MM.yyyy");
+        _grid.Col("checkin", "Заселено", 13, "dd.MM.yyyy");
         _grid.Col("balance", "Борг, ₴", 11, "#,0.00", true);
         _grid.Col("status", "Статус", 13);
         _grid.Badge("status", s => s switch { "Проживає" => Theme.Success, "Очікує" => Theme.Warning, _ => Theme.TextMuted });

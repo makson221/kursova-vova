@@ -105,7 +105,16 @@ public static class Theme
     /// <summary>Центрований малюнок тексту в прямокутнику.</summary>
     public static void DrawCentered(Graphics g, string text, Font font, Color color, RectangleF r)
     {
-        using var sf = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center, Trimming = StringTrimming.EllipsisCharacter, FormatFlags = StringFormatFlags.NoWrap };
+        // гліф іконки (приватна зона Unicode) малюємо без обрізання та з запасом по ширині
+        bool icon = text != null && text.Length == 1 && text[0] >= '\uE000' && text[0] <= '\uF8FF';
+        if (icon) r = RectangleF.Inflate(r, 14, 0);
+        using var sf = new StringFormat
+        {
+            Alignment = StringAlignment.Center,
+            LineAlignment = StringAlignment.Center,
+            Trimming = icon ? StringTrimming.None : StringTrimming.EllipsisCharacter,
+            FormatFlags = icon ? StringFormatFlags.NoWrap | StringFormatFlags.NoClip : StringFormatFlags.NoWrap
+        };
         using var b = new SolidBrush(color);
         g.DrawString(text, font, b, r, sf);
     }

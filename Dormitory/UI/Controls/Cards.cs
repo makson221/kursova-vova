@@ -104,7 +104,9 @@ public class StatCard : Control
         Theme.DrawCentered(g, Glyph, Theme.Icon(15f), AccentColor, ir);
 
         Theme.DrawLeft(g, _caption, Theme.Font(9.5f), Theme.TextMuted, new RectangleF(20, 18, Width - 92, 24));
-        Theme.DrawLeft(g, _value, Theme.Font(22f, FontStyle.Bold), Theme.Text, new RectangleF(18, 42, Width - 90, 46));
+        float size = 22f;
+        while (size > 12f && g.MeasureString(_value, Theme.Font(size, FontStyle.Bold)).Width > Width - 84) size -= 1f;
+        Theme.DrawLeft(g, _value, Theme.Font(size, FontStyle.Bold), Theme.Text, new RectangleF(18, 42, Width - 76, 46));
         Theme.DrawLeft(g, _hint, Theme.Font(9f), Theme.Blend(AccentColor, Color.White, 0.25f), new RectangleF(20, 92, Width - 30, 22));
     }
 }
@@ -254,10 +256,13 @@ public class DonutChart : Control
             using var pen = new Pen(brush, thick) { StartCap = LineCap.Round, EndCap = LineCap.Round };
             g.DrawArc(pen, inner, -90, (float)(360 * _shown));
         }
-        Theme.DrawCentered(g, $"{_shown * 100:0}%", Theme.Font(size / 7.5f, FontStyle.Bold), Theme.Text,
-            new RectangleF(r.X, r.Y + r.Height / 2 - size / 6, r.Width, size / 4));
-        Theme.DrawCentered(g, Caption, Theme.Font(9f), Theme.TextMuted,
-            new RectangleF(r.X, r.Y + r.Height / 2 + size / 12, r.Width, 22));
+        var pctFont = Theme.Font(Math.Max(10f, size / 8f), FontStyle.Bold);
+        float pctH = g.MeasureString("100%", pctFont).Height;
+        float capH = g.MeasureString("Ag", Theme.Font(8.5f)).Height;
+        float top = r.Y + (r.Height - pctH - capH) / 2;
+        Theme.DrawCentered(g, $"{_shown * 100:0}%", pctFont, Theme.Text, new RectangleF(r.X, top, r.Width, pctH));
+        if (inner.Width - thick > g.MeasureString(Caption, Theme.Font(8.5f)).Width)
+            Theme.DrawCentered(g, Caption, Theme.Font(8.5f), Theme.TextMuted, new RectangleF(r.X, top + pctH - 2, r.Width, capH));
 
         float ly = r.Bottom + 14;
         DrawLegend(g, Theme.Accent, Legend1, new RectangleF(10, ly, Width - 20, 20));
